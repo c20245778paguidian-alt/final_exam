@@ -42,7 +42,7 @@ export const festivals: Festival[] = [
 		when: "December 30 · confirm local activities",
 		location: "Rizal Shrine, Talisay",
 		description: "Join the country's annual remembrance of José Rizal with a visit to the Dapitan shrine. Check for local ceremonies and visitor arrangements.",
-		image: "https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=900&q=85",
-		imageAlt: "Sunrise over a peaceful heritage landscape",
+		image: "https://images.pexels.com/photos/31030592/pexels-photo-31030592.jpeg",
+		imageAlt: "Wildflowers blooming across a meadow at sunset",
 	},
 ];
