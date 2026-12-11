@@ -12,7 +12,7 @@ const { id, kicker, title, description, tone = "default" } = Astro.props;
 
 <section id={id} class:list={["content-section", tone]}>
 	{(kicker || title || description) && (
-		<header class="section-heading">
+		<header class="section-heading reveal">
 			{kicker && <p class="section-kicker">{kicker}</p>}
 			{title && <h2>{title}</h2>}
 			{description && <p>{description}</p>}

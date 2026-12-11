@@ -8,7 +8,7 @@ interface Props {
 const { landmark } = Astro.props;
 ---
 
-<article class="landmark-card">
+<article class="landmark-card reveal">
 	<div class="card-image">
 		<img src={landmark.image} alt={landmark.imageAlt} loading="lazy" />
 		<span class="card-tag">{landmark.category}</span>

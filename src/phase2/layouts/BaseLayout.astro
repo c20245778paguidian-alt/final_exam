@@ -47,6 +47,7 @@ const { title, description, activePath } = Astro.props;
 	</head>
 	<body class="bg-parchment text-ink">
 		<Header activePath={activePath} />
+		<div class="scroll-progress bg-gold" aria-hidden="true"></div>
 		<main><slot /></main>
 		<Footer />
 		<script>
