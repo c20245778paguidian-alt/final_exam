@@ -33,8 +33,8 @@ export const festivals: Festival[] = [
 		when: "July 17 · confirm annual program",
 		location: "Punta del Desembarco & Talisay",
 		description: "The annual commemoration recalls Rizal's arrival in Dapitan on July 17, 1892. Programs may include wreath-laying or historical presentations.",
-		image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
-		imageAlt: "Coastal landscape near a historic town",
+		image: "https://images.pexels.com/photos/38320315/pexels-photo-38320315.jpeg",
+		imageAlt: "Road winding through a red-rock canyon",
 	},
 	{
 		name: "Rizal Day Commemoration",
