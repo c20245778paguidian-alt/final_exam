@@ -4,8 +4,6 @@ import ContactForm from "../components/ContactForm.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Section from "../components/Section.astro";
 import { visitorInformation } from "../data/site";
-
-const tourismEmail = (import.meta.env.PUBLIC_TOURISM_EMAIL ?? "").trim();
 ---
 
 <BaseLayout
@@ -48,9 +46,7 @@ const tourismEmail = (import.meta.env.PUBLIC_TOURISM_EMAIL ?? "").trim();
 			<div class="contact-note">
 				<p>Have a question about the Rizal Shrine, Kinabayo dates, local transport, or visitor access? Use the form to prepare your inquiry.</p>
 				<p class="form-disclaimer">
-					{tourismEmail
-						? "Submitting opens your email app with a prepared draft. Review and send it there; this site does not store submissions."
-						: "To enable inquiry drafts, set PUBLIC_TOURISM_EMAIL in your local .env file and restart the dev server. Visitors send the email from their own email app."}
+					Your inquiry is sent securely to the configured City Tourism Desk. Your email address is used only so the desk can reply.
 				</p>
 			</div>
 			<ContactForm />

@@ -4,12 +4,15 @@ import { test } from "node:test";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const distPath = fileURLToPath(new URL("../dist/", import.meta.url));
+const vercelOutputPath = fileURLToPath(new URL("../.vercel/output/", import.meta.url));
+const distPath = join(vercelOutputPath, "static");
 const routeFiles = {
 	"/": "index.html",
 	"/landmarks": "landmarks/index.html",
 	"/festivals": "festivals/index.html",
 	"/visit": "visit/index.html",
+	"/thanks": "thanks/index.html",
+	"/error": "error/index.html",
 };
 
 const pages = Object.fromEntries(
@@ -69,11 +72,21 @@ test("landmark and festival catalogs meet the required minimums", async () => {
 
 test("visitor guide includes practical details and an inquiry form", () => {
 	assert.equal(countMatches(pages["/visit"], /class="info-card"/g), 3);
-	assert.match(pages["/visit"], /id="tourism-inquiry"/);
-	assert.match(pages["/visit"], /data-recipient(?:="[^"]*")?/);
-	assert.match(pages["/visit"], /set PUBLIC_TOURISM_EMAIL in your local \.env file/);
-	assert.match(pages["/visit"], /mailto:/);
-	assert.match(pages["/visit"], /your inquiry was not sent/i);
+	assert.match(pages["/visit"], /id="tourism-inquiry" action="\/contact" method="POST"/);
+	assert.match(pages["/visit"], /class="honeypot"[^>]*aria-hidden="true"/);
+	assert.match(pages["/visit"], /name="website"/);
+	assert.match(pages["/visit"], /configured City Tourism Desk/);
+});
+
+test("Vercel output routes contact submissions to the server function", async () => {
+	const vercelConfig = JSON.parse(await readFile(join(vercelOutputPath, "config.json"), "utf8"));
+	assert.ok(vercelConfig.routes.some((route) => route.src === "^/contact/?$" && route.dest === "_render"));
+	const serverChunksPath = join(vercelOutputPath, "functions", "_render.func", "dist", "server", "chunks");
+	const contactChunkName = (await readdir(serverChunksPath)).find((file) => /^contact_.*\.mjs$/.test(file));
+	assert.ok(contactChunkName, "Vercel bundles the contact endpoint into the server function");
+	const contactChunk = await readFile(join(serverChunksPath, contactChunkName), "utf8");
+	assert.match(contactChunk, /Dapitan tourism inquiry/);
+	assert.match(contactChunk, /Missing RESEND_API_KEY or CONTACT_TO_EMAIL/);
 });
 
 test("compiled CSS includes theme tokens and reduced-motion support", async () => {

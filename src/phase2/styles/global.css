@@ -262,6 +262,7 @@ h1, h2 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -.035
 .form-disclaimer { padding-left: 16px; border-left: 2px solid var(--gold); font-size: 12px; }
 .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .form-field { display: flex; flex-direction: column; gap: 8px; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form-field.full-width, .contact-form button, .form-status { grid-column: 1 / -1; }
 .form-field label { font-size: 11px; font-weight: 600; }
 .form-field input, .form-field select, .form-field textarea {

@@ -1,8 +1,7 @@
 ---
-const recipientEmail = (import.meta.env.PUBLIC_TOURISM_EMAIL ?? "").trim();
 ---
 
-<form class="contact-form" id="tourism-inquiry" data-recipient={recipientEmail}>
+<form class="contact-form" id="tourism-inquiry" action="/contact" method="POST">
 	<div class="form-field">
 		<label for="visitor-name">Your name</label>
 		<input id="visitor-name" name="name" autocomplete="name" required />
@@ -21,6 +20,10 @@ const recipientEmail = (import.meta.env.PUBLIC_TOURISM_EMAIL ?? "").trim();
 			<option value="other">Other question or feedback</option>
 		</select>
 	</div>
+	<div class="honeypot" aria-hidden="true">
+		<label for="website">Leave this field empty</label>
+		<input id="website" name="website" tabindex="-1" autocomplete="off" />
+	</div>
 	<div class="form-field full-width">
 		<label for="inquiry-message">Message</label>
 		<textarea id="inquiry-message" name="message" rows="5" required></textarea>
@@ -28,30 +31,3 @@ const recipientEmail = (import.meta.env.PUBLIC_TOURISM_EMAIL ?? "").trim();
 	<button class="primary-button" type="submit">Send inquiry <span>→</span></button>
 	<p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
 </form>
-
-<script>
-	const inquiryForm = document.querySelector<HTMLFormElement>("#tourism-inquiry");
-	const formStatus = document.querySelector<HTMLElement>("#contact-status");
-
-	inquiryForm?.addEventListener("submit", (event) => {
-		event.preventDefault();
-		if (!formStatus) return;
-
-		const recipient = inquiryForm.dataset.recipient?.trim();
-		if (!recipient) {
-			formStatus.textContent = "No tourism email is configured. Set PUBLIC_TOURISM_EMAIL in .env; your inquiry was not sent.";
-			return;
-		}
-
-		const formData = new FormData(inquiryForm);
-		const name = String(formData.get("name") ?? "");
-		const email = String(formData.get("email") ?? "");
-		const topic = String(formData.get("topic") ?? "");
-		const message = String(formData.get("message") ?? "");
-		const subject = `Dapitan tourism inquiry: ${topic}`;
-		const body = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`;
-
-		formStatus.textContent = "Your email app should open with a draft. Review it and press Send to deliver your inquiry.";
-		window.location.href = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-	});
-</script>

@@ -17,7 +17,7 @@ npm run dev
 
 The local development site is available at `http://localhost:4321/`.
 
-Set `PUBLIC_TOURISM_EMAIL` in `.env` to the inbox that should receive tourism inquiries. The contact form opens a prefilled draft in the visitor's email app; the visitor must review and send it. The site does not store submissions. For production, configure the same variable in the deployment environment and rebuild.
+Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in `.env` to enable the server-side tourism inquiry form. In Vercel, add both as server environment variables before deploying. The form sends through Resend; the API key is never exposed to the browser.
 
 ## Pages
 
@@ -25,6 +25,7 @@ Set `PUBLIC_TOURISM_EMAIL` in `.env` to the inbox that should receive tourism in
 - `/landmarks` — six sites connected with Rizal's exile and Dapitan's heritage
 - `/festivals` — Kinabayo, annual commemorations, and visitor etiquette
 - `/visit` — getting-there guidance, typical office hours, best travel months, and the inquiry form
+- `/contact` — server-side contact form endpoint
 
 Travel routes, shrine hours, event programs, and visitor access can change. Confirm current details with Dapitan City or local event organizers before travelling.
 
@@ -59,4 +60,4 @@ npm run preview
 
 ## Deployment
 
-The project produces a static site in `dist/` and can be deployed to Vercel with the Astro framework preset and `npm run build` as the build command. The live site is [final-exam-cyan.vercel.app](https://final-exam-cyan.vercel.app/), and the GitHub repository is [c20245778paguidian-alt/final_exam](https://github.com/c20245778paguidian-alt/final_exam).
+The main pages are prerendered as static output. The `/contact` endpoint runs on Vercel using the Astro Vercel adapter. Set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` in the Vercel project environment variables, then run `npm run build`. The live site is [final-exam-cyan.vercel.app](https://final-exam-cyan.vercel.app/), and the GitHub repository is [c20245778paguidian-alt/final_exam](https://github.com/c20245778paguidian-alt/final_exam).

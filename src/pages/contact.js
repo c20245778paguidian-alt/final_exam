@@ -24,7 +24,7 @@ function createContactEmailHtml(name, email, message) {
   <body style="margin:0;padding:32px 12px;background-color:#edf1f4;font-family:Arial,Helvetica,sans-serif;color:#142332;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:620px;margin:0 auto;">
       <tr>
-        <td style="padding:0 0 14px;color:#516575;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Aljon Paguidian &nbsp; / &nbsp; Portfolio</td>
+        <td         style="padding:0 0 14px;color:#516575;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Dapitan City &nbsp; / &nbsp; Tourism Desk</td>
       </tr>
       <tr>
         <td style="padding:32px 30px 28px;border-radius:18px 18px 0 0;background-color:#102639;background-image:linear-gradient(125deg,#102639,#173b50);">
@@ -72,14 +72,18 @@ export async function POST({ request, redirect }) {
 
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
+    const topic = String(formData.get("topic") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
     const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const validTopics = new Set(["landmarks", "events", "transport", "other"]);
 
     if (
         !name ||
         !emailLooksValid ||
+        !validTopics.has(topic) ||
         !message ||
         name.length > 100 ||
+        topic.length > 30 ||
         message.length > 2000
     ) {
         return redirect("/error", 303);
@@ -95,8 +99,8 @@ export async function POST({ request, redirect }) {
         from: "Website Contact <onboarding@resend.dev>",
         to: CONTACT_TO_EMAIL,
         replyTo: email,
-        subject: "New website contact message",
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        subject: `Dapitan tourism inquiry: ${topic}`,
+        text: `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`,
         html: createContactEmailHtml(name, email, message),
     });
 

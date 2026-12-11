@@ -1,0 +1,20 @@
+---
+export const prerender = true;
+
+import BaseLayout from "../phase2/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Inquiry Sent | Dapitan City Heritage Guide"
+	description="Your tourism inquiry has been submitted."
+	activePath="/visit/"
+>
+	<section class="page-cta">
+		<div>
+			<p class="section-kicker">Dapitan City Tourism Desk</p>
+			<h2>Your inquiry has been submitted.</h2>
+			<p>Thank you for reaching out. The tourism desk can reply to the email address you provided.</p>
+		</div>
+		<a class="outline-button" href="/visit/">Return to visitor guide <span>→</span></a>
+	</section>
+</BaseLayout>

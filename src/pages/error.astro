@@ -1,0 +1,20 @@
+---
+export const prerender = true;
+
+import BaseLayout from "../phase2/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Inquiry Not Sent | Dapitan City Heritage Guide"
+	description="We could not submit your tourism inquiry."
+	activePath="/visit/"
+>
+	<section class="page-cta">
+		<div>
+			<p class="section-kicker">Dapitan City Tourism Desk</p>
+			<h2>Your inquiry could not be sent.</h2>
+			<p>Please check your details and try again later.</p>
+		</div>
+		<a class="outline-button" href="/visit/#contact-form">Return to the inquiry form <span>→</span></a>
+	</section>
+</BaseLayout>
