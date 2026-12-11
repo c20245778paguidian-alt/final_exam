@@ -28,21 +28,26 @@ test("builds all four routes with shared navigation", () => {
 		assert.match(html, /class="site-header"/, `${route} has the shared header`);
 		assert.match(html, /class="site-footer"/, `${route} has the shared footer`);
 		assert.match(html, /theme-toggle/, `${route} includes the persistent theme control`);
+		assert.doesNotMatch(html, /class="scroll-progress/, `${route} has no scroll progress bar`);
 	}
 });
 
 test("home page previews three landmarks and three festivals", () => {
-	assert.equal(countMatches(pages["/"], /class="landmark-card reveal"/g), 3);
-	assert.equal(countMatches(pages["/"], /class="festival-card reveal"/g), 3);
+	assert.equal(countMatches(pages["/"], /class="landmark-card"/g), 3);
+	assert.equal(countMatches(pages["/"], /class="festival-card"/g), 3);
 	assert.match(pages["/"], /Destination overview/);
 	assert.match(pages["/"], /Dapitan City/);
 	assert.match(pages["/"], /Kinabayo/);
 });
 
-test("landmark and festival catalogs meet the required minimums", () => {
-	assert.ok(countMatches(pages["/landmarks"], /class="landmark-card reveal"/g) >= 6);
-	assert.ok(countMatches(pages["/festivals"], /class="festival-card reveal"/g) >= 4);
+test("landmark and festival catalogs meet the required minimums", async () => {
+	assert.ok(countMatches(pages["/landmarks"], /class="landmark-card"/g) >= 6);
+	assert.ok(countMatches(pages["/festivals"], /class="festival-card"/g) >= 4);
 	assert.match(pages["/landmarks"], /Casa Redonda/);
+	assert.doesNotMatch(pages["/landmarks"], /Casa Cuadrada|Mi Retiro Rock|Rizal's Dam/);
+	assert.match(pages["/landmarks"], /src="\/images\/punta-del-desembarco\.png"/);
+	const puntaImage = await readFile(join(distPath, "images", "punta-del-desembarco.png"));
+	assert.ok(puntaImage.length > 0, "the Punta del Desembarco photo is copied to the build");
 	assert.match(pages["/festivals"], /Kinabayo Festival/);
 	assert.match(pages["/festivals"], /Visitor etiquette/);
 });
@@ -61,5 +66,5 @@ test("compiled CSS includes theme tokens and reduced-motion support", async () =
 	assert.match(css, /--color-parchment/);
 	assert.match(css, /\.dark/);
 	assert.match(css, /prefers-reduced-motion\s*:\s*reduce/);
-	assert.match(css, /\.scroll-progress/);
+	assert.doesNotMatch(css, /\.scroll-progress/);
 });

@@ -19,7 +19,7 @@ The local development site is available at `http://localhost:4321/`.
 ## Pages
 
 - `/` — destination overview and featured shrine landmarks and cultural events
-- `/landmarks` — nine sites connected with Rizal's exile and Dapitan's heritage
+- `/landmarks` — six sites connected with Rizal's exile and Dapitan's heritage
 - `/festivals` — Kinabayo, annual commemorations, and visitor etiquette
 - `/visit` — getting-there guidance, typical office hours, best travel months, and the inquiry form
 
@@ -36,7 +36,7 @@ src/
     data/               Typed landmark, festival, and visitor information
     layouts/            Shared document shell
     pages/              Landmarks, festivals, and visitor guide source
-    scripts/            GSAP and ScrollTrigger animations
+    scripts/            GSAP page-load animations
     styles/             Tailwind v4 theme, global styles, and dark-mode tokens
   pages/                Astro route entry files that preserve the public URLs
 tests/          Static route and built-asset smoke tests
@@ -44,7 +44,7 @@ tests/          Static route and built-asset smoke tests
 
 Tailwind CSS v4 is integrated through `@tailwindcss/vite`. Shared design tokens are defined with `@theme` in `src/phase2/styles/global.css`. The header theme button switches between the parchment and ink themes and saves the choice in `localStorage` under `dapitan-heritage-theme`; when no preference has been saved, the system color preference is used.
 
-GSAP animates the homepage introduction, inner-page banners, and `.reveal` elements. ScrollTrigger drives the top progress bar. Animations respect `prefers-reduced-motion`.
+GSAP animates the homepage introduction and inner-page banners on page load. There are no scroll-triggered animations or progress bar. Animations respect `prefers-reduced-motion`.
 
 ## Build and test
 
