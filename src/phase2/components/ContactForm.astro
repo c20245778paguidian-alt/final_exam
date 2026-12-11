@@ -1,7 +1,8 @@
 ---
+const recipientEmail = (import.meta.env.PUBLIC_TOURISM_EMAIL ?? "").trim();
 ---
 
-<form class="contact-form" id="tourism-inquiry" method="post">
+<form class="contact-form" id="tourism-inquiry" data-recipient={recipientEmail}>
 	<div class="form-field">
 		<label for="visitor-name">Your name</label>
 		<input id="visitor-name" name="name" autocomplete="name" required />
@@ -34,8 +35,23 @@
 
 	inquiryForm?.addEventListener("submit", (event) => {
 		event.preventDefault();
-		if (formStatus) {
-			formStatus.textContent = "This preview form is not connected to a message service. Your inquiry was not sent.";
+		if (!formStatus) return;
+
+		const recipient = inquiryForm.dataset.recipient?.trim();
+		if (!recipient) {
+			formStatus.textContent = "No tourism email is configured. Set PUBLIC_TOURISM_EMAIL in .env; your inquiry was not sent.";
+			return;
 		}
+
+		const formData = new FormData(inquiryForm);
+		const name = String(formData.get("name") ?? "");
+		const email = String(formData.get("email") ?? "");
+		const topic = String(formData.get("topic") ?? "");
+		const message = String(formData.get("message") ?? "");
+		const subject = `Dapitan tourism inquiry: ${topic}`;
+		const body = `Name: ${name}\nEmail: ${email}\nTopic: ${topic}\n\n${message}`;
+
+		formStatus.textContent = "Your email app should open with a draft. Review it and press Send to deliver your inquiry.";
+		window.location.href = `mailto:${encodeURIComponent(recipient)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 	});
 </script>

@@ -11,10 +11,13 @@ A responsive guide to José Rizal's years in exile, the Talisay shrine and Dapit
 
 ```sh
 npm install
+cp .env.example .env
 npm run dev
 ```
 
 The local development site is available at `http://localhost:4321/`.
+
+Set `PUBLIC_TOURISM_EMAIL` in `.env` to the inbox that should receive tourism inquiries. The contact form opens a prefilled draft in the visitor's email app; the visitor must review and send it. The site does not store submissions. For production, configure the same variable in the deployment environment and rebuild.
 
 ## Pages
 
@@ -23,7 +26,7 @@ The local development site is available at `http://localhost:4321/`.
 - `/festivals` — Kinabayo, annual commemorations, and visitor etiquette
 - `/visit` — getting-there guidance, typical office hours, best travel months, and the inquiry form
 
-Travel routes, shrine hours, event programs, and visitor access can change. Confirm current details with Dapitan City or local event organizers before travelling. The inquiry form is a frontend preview and will not transmit submissions until a City Tourism Office endpoint or form service is connected.
+Travel routes, shrine hours, event programs, and visitor access can change. Confirm current details with Dapitan City or local event organizers before travelling.
 
 ## Project structure
 

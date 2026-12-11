@@ -70,7 +70,10 @@ test("landmark and festival catalogs meet the required minimums", async () => {
 test("visitor guide includes practical details and an inquiry form", () => {
 	assert.equal(countMatches(pages["/visit"], /class="info-card"/g), 3);
 	assert.match(pages["/visit"], /id="tourism-inquiry"/);
-	assert.match(pages["/visit"], /does not send or store submissions/);
+	assert.match(pages["/visit"], /data-recipient(?:="[^"]*")?/);
+	assert.match(pages["/visit"], /set PUBLIC_TOURISM_EMAIL in your local \.env file/);
+	assert.match(pages["/visit"], /mailto:/);
+	assert.match(pages["/visit"], /your inquiry was not sent/i);
 });
 
 test("compiled CSS includes theme tokens and reduced-motion support", async () => {
