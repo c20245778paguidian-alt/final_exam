@@ -1,0 +1,41 @@
+---
+---
+
+<form class="contact-form" id="tourism-inquiry" method="post">
+	<div class="form-field">
+		<label for="visitor-name">Your name</label>
+		<input id="visitor-name" name="name" autocomplete="name" required />
+	</div>
+	<div class="form-field">
+		<label for="visitor-email">Email address</label>
+		<input id="visitor-email" name="email" type="email" autocomplete="email" required />
+	</div>
+	<div class="form-field full-width">
+		<label for="inquiry-topic">What can we help with?</label>
+		<select id="inquiry-topic" name="topic" required>
+			<option value="" selected disabled>Choose a topic</option>
+			<option value="landmarks">Landmarks and local activities</option>
+			<option value="events">Festivals and event schedules</option>
+			<option value="transport">Getting around</option>
+			<option value="other">Other question or feedback</option>
+		</select>
+	</div>
+	<div class="form-field full-width">
+		<label for="inquiry-message">Message</label>
+		<textarea id="inquiry-message" name="message" rows="5" required></textarea>
+	</div>
+	<button class="primary-button" type="submit">Send inquiry <span>→</span></button>
+	<p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+	const inquiryForm = document.querySelector<HTMLFormElement>("#tourism-inquiry");
+	const formStatus = document.querySelector<HTMLElement>("#contact-status");
+
+	inquiryForm?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		if (formStatus) {
+			formStatus.textContent = "This preview form is not connected to a message service. Your inquiry was not sent.";
+		}
+	});
+</script>

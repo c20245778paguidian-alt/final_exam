@@ -1,0 +1,22 @@
+---
+interface Props {
+	id?: string;
+	kicker?: string;
+	title?: string;
+	description?: string;
+	tone?: "default" | "soft-section" | "intro-section";
+}
+
+const { id, kicker, title, description, tone = "default" } = Astro.props;
+---
+
+<section id={id} class:list={["content-section", tone]}>
+	{(kicker || title || description) && (
+		<header class="section-heading">
+			{kicker && <p class="section-kicker">{kicker}</p>}
+			{title && <h2>{title}</h2>}
+			{description && <p>{description}</p>}
+		</header>
+	)}
+	<slot />
+</section>

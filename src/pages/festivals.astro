@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import { festivals } from "../data/festivals";
+---
+
+<BaseLayout
+	title="Festivals & Cultural Calendar | Rizal, Bohol"
+	description="Explore community celebrations, cultural traditions and visitor tips for Rizal, Bohol."
+	activePath="/festivals/"
+>
+	<PageHeader
+		eyebrow="Culture & community"
+		title="A place for"
+		highlight="coming together."
+		description="Celebrate local traditions, shared meals and the stories passed from one generation to the next."
+		image="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=2000&q=85"
+	/>
+	<Section
+		kicker="Festivals & cultural calendar"
+		title="Save room for a celebration."
+		description="Dates and programs can change from year to year. Contact event organizers or the local tourism desk to confirm schedules before making plans."
+	>
+		<div class="card-grid festival-grid">
+			{festivals.map((festival) => <FestivalCard festival={festival} />)}
+		</div>
+	</Section>
+	<Section
+		kicker="Travel thoughtfully"
+		title="Visitor etiquette & travel tips."
+		tone="soft-section"
+	>
+		<div class="tips-grid">
+			<article><span>01</span><h3>Ask before taking photos</h3><p>Be considerate at ceremonies and when photographing residents, performers or sacred spaces. Ask permission first.</p></article>
+			<article><span>02</span><h3>Respect local customs</h3><p>Follow event organizers' guidance, dress appropriately at places of worship and leave quiet areas as you found them.</p></article>
+			<article><span>03</span><h3>Plan for changing schedules</h3><p>Fiesta programs and transport may change. Confirm dates, routes and access with local organizers before departure.</p></article>
+			<article><span>04</span><h3>Support the community</h3><p>Choose local guides and food vendors where available, dispose of waste responsibly and be mindful of noise.</p></article>
+		</div>
+	</Section>
+	<section class="page-cta">
+		<h2>Planning your trip around an event?</h2>
+		<a class="outline-button" href="/visit/">Get visitor information <span>→</span></a>
+	</section>
+</BaseLayout>
