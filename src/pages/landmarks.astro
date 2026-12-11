@@ -1,34 +1,5 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import LandmarkCard from "../components/LandmarkCard.astro";
-import PageHeader from "../components/PageHeader.astro";
-import Section from "../components/Section.astro";
-import { landmarks } from "../data/landmarks";
+import LandmarksPage from "../phase2/pages/landmarks.astro";
 ---
 
-<BaseLayout
-	title="Heritage & Landmarks | Rizal, Bohol"
-	description="Browse local heritage, community landmarks and countryside experiences in Rizal, Bohol."
-	activePath="/landmarks/"
->
-	<PageHeader
-		eyebrow="Explore Rizal"
-		title="Rooted in"
-		highlight="place & memory."
-		description="From the town center to the surrounding countryside, take time to discover the places that make up everyday life in Rizal."
-		image="https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=2000&q=85"
-	/>
-	<Section
-		kicker="Heritage & landmarks"
-		title="Places to pause and explore."
-		description="These community-oriented points of interest are a starting point for exploring Rizal. Confirm exact locations, access and any local guidance before your visit."
-	>
-		<div class="card-grid landmark-grid">
-			{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
-		</div>
-	</Section>
-	<section class="page-cta">
-		<h2>Want help planning your route?</h2>
-		<a class="outline-button" href="/visit/">View visitor information <span>→</span></a>
-	</section>
-</BaseLayout>
+<LandmarksPage />

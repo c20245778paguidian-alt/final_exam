@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import { festivals } from "../data/festivals";
+---
+
+<BaseLayout
+	title="Kinabayo Festival & Cultural Calendar | Dapitan"
+	description="Explore the Kinabayo Festival, Rizal commemorations, and visitor tips for Dapitan City."
+	activePath="/festivals/"
+>
+	<PageHeader
+		eyebrow="Culture & community"
+		title="Feel the rhythm"
+		highlight="of Kinabayo."
+		description="Discover Dapitan's equestrian festival tradition, the feast of St. James, and commemorations of Rizal's years in exile."
+		image="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=2000&q=85"
+	/>
+	<Section
+		kicker="Festivals & cultural calendar"
+		title="A calendar shaped by heritage."
+		description="Kinabayo and the feast of St. James anchor Dapitan's July festivities. Dates and programs may vary; confirm details with city or event organizers."
+	>
+		<div class="card-grid festival-grid">
+			{festivals.map((festival) => <FestivalCard festival={festival} />)}
+		</div>
+	</Section>
+	<Section
+		kicker="Travel thoughtfully"
+		title="Visitor etiquette & travel tips."
+		tone="soft-section"
+	>
+		<div class="tips-grid">
+			<article><span>01</span><h3>Care for the shrine</h3><p>Stay on visitor paths and do not climb on, move, or mark reconstructed houses, monuments, or protected features.</p></article>
+			<article><span>02</span><h3>Be considerate during Kinabayo</h3><p>Follow marshals' instructions, keep parade routes clear, and give horses, performers, and spectators room.</p></article>
+			<article><span>03</span><h3>Ask before taking photos</h3><p>Be respectful during worship and when photographing residents or performers. Check for posted photography rules and ask permission.</p></article>
+			<article><span>04</span><h3>Plan around July weather</h3><p>Kinabayo takes place during the rainy season. Check the forecast, event updates, and transport arrangements before setting out.</p></article>
+		</div>
+	</Section>
+	<section class="page-cta">
+		<h2>Planning your Dapitan heritage visit?</h2>
+		<a class="outline-button" href="/visit/">Get visitor information <span>→</span></a>
+	</section>
+</BaseLayout>

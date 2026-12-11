@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import { landmarks } from "../data/landmarks";
+---
+
+<BaseLayout
+	title="Rizal Shrine & Heritage Sites | Dapitan City"
+	description="Explore the Rizal Shrine, heritage structures, and historic landmarks in Dapitan City, Zamboanga del Norte."
+	activePath="/landmarks/"
+>
+	<PageHeader
+		eyebrow="Dapitan City · Zamboanga del Norte"
+		title="Walk through"
+		highlight="Rizal's exile."
+		description="Explore the Talisay shrine landscape and Dapitan's historic center, where landmarks preserve the story of Rizal's years in exile."
+		image="https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=2000&q=85"
+	/>
+	<Section
+		kicker="Rizal Exile Shrine & Kinabayo Heritage Guide"
+		title="Landmarks in the story."
+		description="Discover reconstructed shrine structures, historic sites, and the wider heritage zone. Respect protected areas and confirm opening hours or access before travelling."
+	>
+		<div class="card-grid landmark-grid">
+			{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+		</div>
+	</Section>
+	<section class="page-cta">
+		<h2>Want help planning your heritage trail?</h2>
+		<a class="outline-button" href="/visit/">View visitor information <span>→</span></a>
+	</section>
+</BaseLayout>

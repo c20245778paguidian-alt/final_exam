@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactForm from "../components/ContactForm.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import { visitorInformation } from "../data/site";
+---
+
+<BaseLayout
+	title="Visitor Guide | Dapitan City, Zamboanga del Norte"
+	description="Plan a visit to the Rizal Shrine and Kinabayo heritage sites in Dapitan City."
+	activePath="/visit/"
+>
+	<PageHeader
+		eyebrow="Visitor guide"
+		title="Plan your visit"
+		highlight="to Dapitan."
+		description="Practical information for exploring Rizal's exile sites and experiencing Kinabayo in Dapitan City."
+		image="https://images.pexels.com/photos/14210292/pexels-photo-14210292.jpeg"
+	/>
+	<Section
+		kicker="Before you go"
+		title="Practical visitor information."
+		description="Travel times, services and opening hours may vary. Check current local information before you set out."
+	>
+		<div class="info-grid">
+			<article class="info-card">
+				<span class="info-icon">01</span>
+				<h3>How to get there</h3>
+				<p>{visitorInformation.gettingThere}</p>
+			</article>
+			<article class="info-card">
+				<span class="info-icon">02</span>
+				<h3>Best months to visit</h3>
+				<p>{visitorInformation.bestTime}</p>
+			</article>
+			<article class="info-card">
+				<span class="info-icon">03</span>
+				<h3>Tourism desk</h3>
+				<p>{visitorInformation.officeHours}</p>
+			</article>
+		</div>
+	</Section>
+	<Section id="contact-form" kicker="Dapitan City Tourism Desk" title="Send an inquiry." tone="soft-section">
+		<div class="contact-layout">
+			<div class="contact-note">
+				<p>Have a question about the Rizal Shrine, Kinabayo dates, local transport, or visitor access? Use the form to prepare your inquiry.</p>
+				<p class="form-disclaimer">This site is a static preview and does not send or store submissions. A City Tourism Office email or form service must be connected before inquiries can be received.</p>
+			</div>
+			<ContactForm />
+		</div>
+	</Section>
+</BaseLayout>

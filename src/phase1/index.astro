@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../phase2/layouts/BaseLayout.astro";
+import FestivalCard from "../phase2/components/FestivalCard.astro";
+import LandmarkCard from "../phase2/components/LandmarkCard.astro";
+import PageHeader from "../phase2/components/PageHeader.astro";
+import Section from "../phase2/components/Section.astro";
+import { festivals } from "../phase2/data/festivals";
+import { landmarks } from "../phase2/data/landmarks";
+import { destinationOverview } from "../phase2/data/site";
+---
+
+<BaseLayout
+	title="Dapitan City Heritage Guide | Rizal Exile & Kinabayo"
+	description="Explore José Rizal's exile in Dapitan, the historic shrine and city center, Kinabayo Festival, and practical visitor information."
+	activePath="/"
+>
+	<PageHeader
+		eyebrow="Dapitan City · Zamboanga del Norte"
+		title="Trace Rizal's"
+		highlight="Dapitan story."
+		description="Walk the Talisay shrine, explore the city's historic center, and discover the tradition behind the Kinabayo Festival."
+		image="https://images.pexels.com/photos/14210290/pexels-photo-14210290.jpeg"
+		home
+	>
+		<a class="primary-button" href="#overview">Explore Dapitan <span>→</span></a>
+	</PageHeader>
+
+	<Section id="overview" kicker="Destination overview" title="Four years that shaped a story." tone="intro-section">
+		<div class="overview-copy">
+			<p>{destinationOverview}</p>
+			<a class="inline-link" href="/visit/">Plan your visit <span>↗</span></a>
+		</div>
+	</Section>
+
+	<Section
+		id="landmark-highlights"
+		kicker="Rizal's Dapitan"
+		title="Follow the exile, place by place."
+		description="From the Talisay shrine to the old town center, explore places tied to Rizal's years in exile and Dapitan's heritage. Check current access before visiting."
+	>
+		<div class="card-grid">
+			{landmarks.slice(0, 3).map((landmark) => <LandmarkCard landmark={landmark} />)}
+		</div>
+		<a class="outline-button section-link" href="/landmarks/">Explore all landmarks <span>→</span></a>
+	</Section>
+
+	<Section
+		id="festival-highlights"
+		kicker="On the calendar"
+		title="Kinabayo and traditions that endure."
+		description="Dapitan's July celebrations and annual Rizal commemorations connect local history with living culture. Dates and programs can change; confirm with organizers."
+		tone="soft-section"
+	>
+		<div class="card-grid">
+			{festivals.slice(0, 3).map((festival) => <FestivalCard festival={festival} />)}
+		</div>
+		<a class="outline-button section-link" href="/festivals/">Explore festivals & events <span>→</span></a>
+	</Section>
+
+	<section class="home-cta">
+		<div>
+			<p class="section-kicker">Your next story starts here</p>
+			<h2>Walk <em>Rizal's Dapitan.</em></h2>
+		</div>
+		<a class="primary-button" href="/visit/">Plan your visit <span>→</span></a>
+	</section>
+</BaseLayout>

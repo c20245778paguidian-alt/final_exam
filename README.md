@@ -1,43 +1,59 @@
-# Astro Starter Kit: Minimal
+# Dapitan City: Rizal Exile Shrine & Kinabayo Heritage Guide
+
+A responsive guide to José Rizal's years in exile, the Talisay shrine and Dapitan's historic center, Kinabayo heritage, and practical visitor information for Dapitan City, Zamboanga del Norte.
+
+## Requirements
+
+- Node.js 22.23.4 or newer
+- npm
+
+## Getting started
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The local development site is available at `http://localhost:4321/`.
 
-## 🚀 Project Structure
+## Pages
 
-Inside of your Astro project, you'll see the following folders and files:
+- `/` — destination overview and featured shrine landmarks and cultural events
+- `/landmarks` — nine sites connected with Rizal's exile and Dapitan's heritage
+- `/festivals` — Kinabayo, annual commemorations, and visitor etiquette
+- `/visit` — getting-there guidance, typical office hours, best travel months, and the inquiry form
+
+Travel routes, shrine hours, event programs, and visitor access can change. Confirm current details with Dapitan City or local event organizers before travelling. The inquiry form is a frontend preview and will not transmit submissions until a City Tourism Office endpoint or form service is connected.
+
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+  phase1/
+    index.astro         Homepage source
+  phase2/
+    components/         Shared header, footer, sections, cards, and inquiry form
+    data/               Typed landmark, festival, and visitor information
+    layouts/            Shared document shell
+    pages/              Landmarks, festivals, and visitor guide source
+    scripts/            GSAP and ScrollTrigger animations
+    styles/             Tailwind v4 theme, global styles, and dark-mode tokens
+  pages/                Astro route entry files that preserve the public URLs
+tests/          Static route and built-asset smoke tests
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Tailwind CSS v4 is integrated through `@tailwindcss/vite`. Shared design tokens are defined with `@theme` in `src/phase2/styles/global.css`. The header theme button switches between the parchment and ink themes and saves the choice in `localStorage` under `dapitan-heritage-theme`; when no preference has been saved, the system color preference is used.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+GSAP animates the homepage introduction, inner-page banners, and `.reveal` elements. ScrollTrigger drives the top progress bar. Animations respect `prefers-reduced-motion`.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Build and test
 
-## 🧞 Commands
+```sh
+npm run build
+npm test
+npm run preview
+```
 
-All commands are run from the root of the project, from a terminal:
+## Deployment
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The project produces a static site in `dist/` and can be deployed to Vercel with the Astro framework preset and `npm run build` as the build command. The live site is [final-exam-cyan.vercel.app](https://final-exam-cyan.vercel.app/), and the GitHub repository is [c20245778paguidian-alt/final_exam](https://github.com/c20245778paguidian-alt/final_exam).

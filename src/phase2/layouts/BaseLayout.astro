@@ -1,0 +1,57 @@
+---
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+
+interface Props {
+	title: string;
+	description: string;
+	activePath: string;
+}
+
+const { title, description, activePath } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#F5F0E5" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+		<script is:inline>
+			try {
+				const savedTheme = localStorage.getItem("dapitan-heritage-theme");
+				const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+				const isDark = savedTheme === "dark" || (savedTheme !== "light" && prefersDark);
+				document.documentElement.classList.toggle(
+					"dark",
+					isDark,
+				);
+				document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#181A16" : "#F5F0E5");
+			} catch (error) {
+				console.error("Could not read the saved theme; using system preference.", error);
+				const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+				document.documentElement.classList.toggle("dark", isDark);
+				document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#181A16" : "#F5F0E5");
+			}
+		</script>
+	</head>
+	<body class="bg-parchment text-ink">
+		<Header activePath={activePath} />
+		<div class="scroll-progress bg-gold" aria-hidden="true"></div>
+		<main><slot /></main>
+		<Footer />
+		<script>
+			import "../scripts/animations.js";
+		</script>
+	</body>
+</html>
