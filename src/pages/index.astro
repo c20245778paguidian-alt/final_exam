@@ -1,16 +1,483 @@
 ---
+const attractions = [
+	{
+		name: "Canawa Cold Spring",
+		type: "Nature",
+		image: "https://images.unsplash.com/photo-1439853949127-fa647821eba0?auto=format&fit=crop&w=900&q=85",
+		description: "A clear, cool-water sanctuary tucked between limestone ridges.",
+	},
+	{
+		name: "Rizal Sunset Trail",
+		type: "Hiking",
+		image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
+		description: "Golden-hour views across rolling hills and quiet country roads.",
+	},
+	{
+		name: "Rizal Heritage Trail",
+		type: "Culture",
+		image: "https://images.unsplash.com/photo-1470240731273-7821a6eeb6bd?auto=format&fit=crop&w=900&q=85",
+		description: "Meet local makers and discover stories preserved across generations.",
+	},
+];
 ---
 
+<!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta name="description" content="Discover Rizal, Bohol — nature, culture, food and unforgettable local experiences." />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<title>Discover Rizal, Bohol</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<header class="site-header">
+			<a class="brand" href="/" aria-label="Rizal Bohol home">
+				<span class="brand-mark">R</span>
+				<span>RIZAL <b>BOHOL</b></span>
+			</a>
+			<nav aria-label="Main navigation">
+				<a class="active" href="/">Home</a>
+				<a href="#discover">Discover</a>
+				<a href="#festivals">Festivals</a>
+				<a href="#contact">Visit</a>
+			</nav>
+			<a class="plan-button" href="#visit">Plan your trip <span>↗</span></a>
+			<button class="menu-button" aria-label="Open menu" aria-expanded="false">
+				<span></span><span></span>
+			</button>
+		</header>
+
+		<main>
+			<section class="hero" id="top">
+				<div class="hero-image" role="img" aria-label="Green mountain landscape in Bohol"></div>
+				<div class="hero-shade"></div>
+				<div class="hero-content">
+					<p class="eyebrow"><span></span> Bohol, Philippines</p>
+					<h1>Find your<br /><em>wonder</em> in Rizal.</h1>
+					<p class="hero-copy">Untamed waters, green horizons and warm island stories — discover a quieter side of Bohol.</p>
+					<div class="hero-actions">
+						<a class="primary-button" href="#discover">Explore the town <span>→</span></a>
+						<a class="text-button" href="#visit"><i>▶</i> Watch the story</a>
+					</div>
+				</div>
+				<div class="hero-location">
+					<span>9.7844° N</span>
+					<span>124.2681° E</span>
+				</div>
+				<a class="scroll-cue" href="#discover" aria-label="Scroll to discover">
+					<span>Scroll</span><i>↓</i>
+				</a>
+			</section>
+
+			<section class="intro" id="discover">
+				<div class="intro-heading reveal">
+					<p class="section-kicker">Why Rizal</p>
+					<h2>Small town.<br />Big <em>wonder.</em></h2>
+				</div>
+				<div class="intro-copy reveal">
+					<p>Set away from the usual island crowds, Rizal is where Bohol slows down. Follow the river, share a table with locals, and let every winding road lead somewhere memorable.</p>
+					<a href="#visit">Explore all experiences <span>↗</span></a>
+				</div>
+			</section>
+
+			<section class="attractions" aria-label="Featured attractions">
+				{attractions.map((item, index) => (
+					<article class="attraction-card reveal">
+						<img src={item.image} alt={item.name} />
+						<div class="card-overlay"></div>
+						<div class="card-number">0{index + 1}</div>
+						<div class="card-content">
+							<p>{item.type}</p>
+							<h3>{item.name}</h3>
+							<span>{item.description}</span>
+						</div>
+						<a href="#visit" aria-label={`Discover ${item.name}`}>↗</a>
+					</article>
+				))}
+			</section>
+
+			<section class="festival" id="festivals">
+				<div class="festival-image" role="img" aria-label="Local community festival in a tropical setting"></div>
+				<div class="festival-content reveal">
+					<p class="section-kicker">Come celebrate</p>
+					<h2>Traditions that<br /><em>bring us together.</em></h2>
+					<p>Feel the rhythm of the town through music, dance and long tables of local food. Rizal's festivals keep community stories alive.</p>
+					<div class="festival-meta">
+						<div><span>Next event</span><strong>October 2026</strong></div>
+						<div><span>Season</span><strong>Harvest Festival</strong></div>
+					</div>
+					<a class="outline-button" href="#visit">View festival calendar <span>→</span></a>
+				</div>
+			</section>
+
+			<section class="visit" id="visit">
+				<div>
+					<p class="section-kicker">Your next story starts here</p>
+					<h2>Come find<br /><em>your Rizal.</em></h2>
+				</div>
+				<a class="primary-button" href="#contact">Start planning <span>→</span></a>
+			</section>
+		</main>
+
+		<footer id="contact">
+			<a class="brand footer-brand" href="/">
+				<span class="brand-mark">R</span>
+				<span>RIZAL <b>BOHOL</b></span>
+			</a>
+			<p>Municipality of Rizal<br />Bohol, Philippines</p>
+			<div class="footer-links">
+				<a href="#discover">Discover</a>
+				<a href="#festivals">Festivals</a>
+				<a href="mailto:hello@rizalbohol.gov.ph">Contact</a>
+			</div>
+			<p class="copyright">© 2026 Municipality of Rizal</p>
+		</footer>
+		<script>
+			const menuButton = document.querySelector(".menu-button");
+			const header = document.querySelector(".site-header");
+
+			menuButton?.addEventListener("click", () => {
+				const isOpen = header?.classList.toggle("menu-open") ?? false;
+				menuButton.setAttribute("aria-expanded", String(isOpen));
+			});
+
+			document.querySelectorAll("nav a").forEach((link) => {
+				link.addEventListener("click", () => {
+					header?.classList.remove("menu-open");
+					menuButton?.setAttribute("aria-expanded", "false");
+				});
+			});
+		</script>
 	</body>
 </html>
+
+<style is:global>
+	@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+
+	:root {
+		--ink: #18322b;
+		--cream: #f4f1e8;
+		--lime: #d9ed70;
+		--white: #fff;
+	}
+
+	* { box-sizing: border-box; }
+	html { scroll-behavior: smooth; }
+	body {
+		margin: 0;
+		font-family: "DM Sans", sans-serif;
+		color: var(--ink);
+		background: var(--cream);
+	}
+	a { color: inherit; text-decoration: none; }
+
+	.site-header {
+		position: absolute;
+		z-index: 20;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 92px;
+		padding: 0 5.5%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		color: white;
+		border-bottom: 1px solid rgba(255,255,255,.22);
+	}
+	.brand { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 500; letter-spacing: .12em; }
+	.brand b { display: block; font-size: 9px; letter-spacing: .28em; opacity: .75; }
+	.brand-mark {
+		width: 42px;
+		height: 42px;
+		display: grid;
+		place-items: center;
+		border: 1px solid rgba(255,255,255,.65);
+		border-radius: 50%;
+		font-family: "Instrument Serif", serif;
+		font-size: 25px;
+	}
+	nav { display: flex; gap: 36px; font-size: 13px; }
+	nav a { position: relative; opacity: .78; }
+	nav a:hover, nav a.active { opacity: 1; }
+	nav a.active::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -15px;
+		height: 2px;
+		background: var(--lime);
+	}
+	.plan-button {
+		min-width: 150px;
+		height: 46px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 22px;
+		border: 1px solid rgba(255,255,255,.55);
+		border-radius: 30px;
+		font-size: 12px;
+	}
+	.plan-button span { font-size: 17px; }
+	.menu-button { display: none; }
+
+	.hero { position: relative; height: 760px; min-height: 680px; color: white; overflow: hidden; }
+	.hero-image, .hero-shade {
+		position: absolute;
+		inset: 0;
+	}
+	.hero-image {
+		background: url("https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=2000&q=90") center 48% / cover;
+		animation: heroZoom 14s ease-out both;
+	}
+	.hero-shade {
+		background:
+			linear-gradient(90deg, rgba(12,41,32,.78) 0%, rgba(12,41,32,.25) 58%, rgba(12,41,32,.12) 100%),
+			linear-gradient(0deg, rgba(12,41,32,.25), transparent 40%);
+	}
+	.hero-content {
+		position: relative;
+		z-index: 2;
+		padding: 205px 5.5% 0;
+		max-width: 780px;
+	}
+	.eyebrow, .section-kicker {
+		text-transform: uppercase;
+		letter-spacing: .22em;
+		font-size: 11px;
+		font-weight: 600;
+	}
+	.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+	.eyebrow span { width: 38px; height: 1px; background: var(--lime); }
+	h1, h2, h3 { margin: 0; }
+	h1 {
+		font-family: "Instrument Serif", serif;
+		font-size: clamp(74px, 8.2vw, 118px);
+		line-height: .78;
+		font-weight: 400;
+		letter-spacing: -.045em;
+	}
+	h1 em, h2 em { color: var(--lime); font-weight: 400; }
+	.hero-copy {
+		width: 470px;
+		max-width: 90%;
+		margin: 36px 0 30px;
+		font-size: 17px;
+		line-height: 1.7;
+		color: rgba(255,255,255,.86);
+	}
+	.hero-actions { display: flex; align-items: center; gap: 28px; }
+	.primary-button {
+		height: 54px;
+		padding: 0 23px 0 28px;
+		display: inline-flex;
+		align-items: center;
+		gap: 28px;
+		background: var(--lime);
+		color: var(--ink);
+		border-radius: 3px;
+		font-size: 13px;
+		font-weight: 600;
+	}
+	.primary-button span { font-size: 19px; }
+	.text-button { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+	.text-button i {
+		width: 38px;
+		height: 38px;
+		display: grid;
+		place-items: center;
+		border: 1px solid rgba(255,255,255,.55);
+		border-radius: 50%;
+		font-size: 9px;
+		font-style: normal;
+	}
+	.hero-location {
+		position: absolute;
+		z-index: 2;
+		right: 5.5%;
+		bottom: 48px;
+		display: flex;
+		gap: 24px;
+		font-size: 10px;
+		letter-spacing: .16em;
+		opacity: .75;
+	}
+	.scroll-cue {
+		position: absolute;
+		z-index: 3;
+		bottom: 0;
+		right: 18%;
+		width: 76px;
+		height: 76px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		background: var(--cream);
+		color: var(--ink);
+	}
+	.scroll-cue span { font-size: 9px; text-transform: uppercase; letter-spacing: .16em; }
+	.scroll-cue i { font-style: normal; }
+
+	.intro {
+		min-height: 360px;
+		padding: 92px 8%;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+	}
+	.section-kicker { color: #718078; margin: 0 0 20px; }
+	.intro h2, .festival h2, .visit h2 {
+		font-family: "Instrument Serif", serif;
+		font-size: clamp(52px, 5vw, 74px);
+		line-height: .92;
+		font-weight: 400;
+		letter-spacing: -.035em;
+	}
+	.intro h2 em, .visit h2 em { color: #77a85a; }
+	.intro-copy { max-width: 540px; justify-self: end; }
+	.intro-copy p { font-size: 17px; line-height: 1.75; color: #627069; margin: 0 0 28px; }
+	.intro-copy a { border-bottom: 1px solid #9ba79f; padding-bottom: 7px; font-size: 12px; font-weight: 600; }
+	.intro-copy a span { margin-left: 18px; }
+
+	.attractions {
+		display: grid;
+		grid-template-columns: 1.25fr 1fr 1fr;
+		height: 520px;
+		background: #18322b;
+	}
+	.attraction-card { position: relative; overflow: hidden; color: white; border-right: 1px solid rgba(255,255,255,.18); }
+	.attraction-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s ease; }
+	.attraction-card:hover img { transform: scale(1.045); }
+	.card-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,38,29,.82), rgba(10,38,29,.05) 65%); }
+	.card-number { position: absolute; top: 24px; left: 28px; font-size: 10px; letter-spacing: .14em; }
+	.card-content { position: absolute; left: 30px; bottom: 32px; right: 68px; }
+	.card-content p { margin: 0 0 8px; color: var(--lime); text-transform: uppercase; letter-spacing: .16em; font-size: 9px; }
+	.card-content h3 { font-family: "Instrument Serif", serif; font-size: 34px; font-weight: 400; margin-bottom: 8px; }
+	.card-content span { display: block; max-width: 330px; font-size: 12px; line-height: 1.55; color: rgba(255,255,255,.72); }
+	.attraction-card > a {
+		position: absolute;
+		right: 24px;
+		bottom: 28px;
+		width: 42px;
+		height: 42px;
+		display: grid;
+		place-items: center;
+		border: 1px solid rgba(255,255,255,.5);
+		border-radius: 50%;
+	}
+
+	.festival { display: grid; grid-template-columns: 1fr 1fr; min-height: 610px; background: #e7eadf; }
+	.festival-image {
+		background: url("https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=85") center / cover;
+	}
+	.festival-content { padding: 100px 10%; align-self: center; }
+	.festival h2 em { color: #77a85a; }
+	.festival-content > p:not(.section-kicker) { max-width: 520px; margin: 28px 0; color: #627069; line-height: 1.75; }
+	.festival-meta { display: flex; gap: 70px; border-top: 1px solid #bfc7bb; padding-top: 22px; margin-bottom: 30px; }
+	.festival-meta div { display: flex; flex-direction: column; gap: 7px; }
+	.festival-meta span { font-size: 9px; text-transform: uppercase; letter-spacing: .16em; color: #7b887f; }
+	.festival-meta strong { font-family: "Instrument Serif", serif; font-size: 18px; font-weight: 400; }
+	.outline-button { display: inline-flex; align-items: center; gap: 24px; height: 48px; border: 1px solid #9da99f; padding: 0 20px; font-size: 12px; }
+
+	.visit {
+		min-height: 410px;
+		padding: 90px 8%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		background: var(--ink);
+		color: white;
+	}
+	.visit .section-kicker { color: #aeb9b3; }
+
+	footer {
+		height: 150px;
+		padding: 0 5.5%;
+		display: grid;
+		grid-template-columns: 1.5fr 1fr 1fr auto;
+		align-items: center;
+		gap: 30px;
+		background: #10251f;
+		color: white;
+		font-size: 11px;
+	}
+	footer p { line-height: 1.7; color: rgba(255,255,255,.55); }
+	.footer-links { display: flex; gap: 24px; }
+	.copyright { text-align: right; }
+
+	.reveal { animation: rise .8s ease-out both; }
+
+	@keyframes heroZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+	@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+	@media (max-width: 900px) {
+		.site-header { height: 78px; }
+		nav, .plan-button { display: none; }
+		.site-header.menu-open nav {
+			position: absolute;
+			top: 78px;
+			left: 0;
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			gap: 0;
+			background: rgba(16,37,31,.98);
+			border-top: 1px solid rgba(255,255,255,.12);
+		}
+		.site-header.menu-open nav a {
+			padding: 18px 6%;
+			border-bottom: 1px solid rgba(255,255,255,.10);
+		}
+		.site-header.menu-open nav a.active::after { display: none; }
+		.menu-button {
+			width: 42px;
+			height: 42px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			gap: 7px;
+			background: transparent;
+			border: 1px solid rgba(255,255,255,.5);
+			border-radius: 50%;
+		}
+		.menu-button span { width: 16px; height: 1px; background: white; }
+		.hero { height: 680px; }
+		.hero-content { padding-top: 180px; }
+		h1 { font-size: clamp(62px, 16vw, 88px); }
+		.hero-location { display: none; }
+		.scroll-cue { right: 0; }
+		.intro { grid-template-columns: 1fr; gap: 35px; padding: 70px 7%; }
+		.intro-copy { justify-self: start; }
+		.attractions { grid-template-columns: 1fr; height: auto; }
+		.attraction-card { height: 420px; }
+		.festival { grid-template-columns: 1fr; }
+		.festival-image { min-height: 420px; }
+		.visit { min-height: 380px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 35px; }
+		footer { height: auto; min-height: 230px; grid-template-columns: 1fr 1fr; padding-top: 40px; padding-bottom: 40px; }
+	}
+
+	@media (max-width: 560px) {
+		.brand-mark { width: 38px; height: 38px; }
+		.hero { min-height: 640px; height: 90vh; }
+		.hero-content { padding: 160px 6% 0; }
+		h1 { font-size: 60px; line-height: .82; }
+		.hero-copy { font-size: 15px; margin-top: 28px; }
+		.hero-actions { align-items: flex-start; flex-direction: column; gap: 16px; }
+		.scroll-cue { width: 62px; height: 62px; }
+		.intro h2, .festival h2, .visit h2 { font-size: 48px; }
+		.attraction-card { height: 360px; }
+		.card-content h3 { font-size: 30px; }
+		.festival-image { min-height: 330px; }
+		.festival-content { padding: 70px 7%; }
+		.festival-meta { gap: 30px; }
+		footer { grid-template-columns: 1fr; }
+		.footer-links { flex-wrap: wrap; }
+		.copyright { text-align: left; }
+	}
+</style>
